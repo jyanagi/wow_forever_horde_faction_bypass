@@ -40,14 +40,14 @@ python --version
 
 ### 2. Download the script
 
-Download `wow_enter_spammer.py` from this repository and save it to a local directory.
+Download `wow_horde_faction_bypass.py` from this repository and save it to a local directory.
 
 ### 3. Execute the script
 
 Open a standard, non-administrative PowerShell window, navigate to the script directory, and run:
 
 ```powershell
-python .\wow_enter_spammer.py
+python .\wow_horde_faction_bypass.py
 ```
 
 No additional Python packages are required.
@@ -114,31 +114,31 @@ All time-based arguments are specified in seconds.
 ### Display available options
 
 ```powershell
-python .\wow_enter_spammer.py --help
+python .\wow_horde_faction_bypass.py --help
 ```
 
 ### Specify a randomized interval
 
 ```powershell
-python .\wow_enter_spammer.py --min-delay 30 --max-delay 120
+python .\wow_horde_faction_bypass.py --min-delay 30 --max-delay 120
 ```
 
 ### Specify the delay between Enter presses
 
 ```powershell
-python .\wow_enter_spammer.py --pair-delay 2
+python .\wow_horde_faction_bypass.py --pair-delay 2
 ```
 
 ### Configure session limits
 
 ```powershell
-python .\wow_enter_spammer.py --max-attempts 100 --timeout 3600
+python .\wow_horde_faction_bypass.py --max-attempts 100 --timeout 3600
 ```
 
 ### Specify all configuration parameters
 
 ```powershell
-python .\wow_enter_spammer.py `
+python .\wow_horde_faction_bypass.py `
     --min-delay 30 `
     --max-delay 120 `
     --pair-delay 1 `
@@ -217,7 +217,7 @@ python --version
 Alternatively, use the Python launcher:
 
 ```powershell
-py .\wow_enter_spammer.py
+py .\wow_horde_faction_bypass.py
 ```
 
 ### World of Warcraft window not found

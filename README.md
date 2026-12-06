@@ -1,6 +1,31 @@
-# World of Warcraft Enter Automation
+# World of Warcraft Horde Faction Bypass
 
 A lightweight, dependency-free Python utility for sending automated Enter key presses to a World of Warcraft window using native Windows APIs. Supports background message posting, randomized intervals, paired Enter presses, global hotkeys, and session limits.
+
+## Attribution
+
+This project is a modified version of [wow-faction-bypass-bot](https://github.com/resl1337/wow-faction-bypass-bot), originally created by [resl1337](https://github.com/resl1337). Credit for the original implementation and its background keyboard message approach belongs to the original author.
+
+This derivative retains the Win32 `PostMessageW` approach and F6/F7 controls while revising dependency handling, scheduling, validation, and session management. The original script was named `wow_enter_spammer.py`; this version is named `wow_horde_faction_bypass.py`.
+
+## Enhancements Compared to the Original
+
+| Feature | Original implementation | Modified implementation |
+|---|---|---|
+| Dependencies | Third-party `keyboard` package | Python standard library only |
+| Privileges | Upstream instructions require administrator execution | Standard user execution under normal conditions |
+| Global hotkeys | Keyboard hooks | Native Windows `RegisterHotKey` with cleanup |
+| Input scheduling | Fixed 500 ms default delay | Randomized 30 to 120 second wait between cycles |
+| Enter presses | One per iteration | Two per cycle with configurable separation |
+| Target identification | Partial window title matching | Exact title and executable validation, with process ID checks |
+| Multiple clients | First matching window selected | Refuses to start with multiple matching windows |
+| Windows API handling | Return values not checked for message posting | Explicit API signatures and message return-value checks |
+| Session limits | No automatic limits | Configurable timeout and maximum completed cycles |
+| Counters | Individual attempted presses | Separate completed cycle and posted keypress counters |
+| Target loss | Attempts to rediscover target | Pauses when the target becomes invalid |
+| Console output | Primarily Czech | English status messages and configuration summary |
+
+The comparison is based on the original source supplied for this revision and the upstream repository documentation. It is not a claim of improved anti-cheat compatibility or guaranteed game input processing.
 
 ## Features
 
@@ -266,4 +291,4 @@ See the [Blizzard Legal Portal](https://www.blizzard.com/en-us/legal) for applic
 
 ## License
 
-No license has been specified. All rights remain with the respective copyright holders unless a separate license is provided.
+No explicit license was identified in the upstream repository listing. Attribution alone does not grant permission to redistribute modified source code. Confirm the original author's licensing terms or obtain permission before publishing this derivative. No new license is assigned here.
